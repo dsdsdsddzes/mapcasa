@@ -3,218 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EMDEN CASA STREET_RP</title>
+<title>Mochtari</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap');
+  body {
+    margin:0;
+    padding:0;
+    background:#0d0d0d;
+    font-family:"Arial",sans-serif;
+    color:white;
+  }
 
-body {
-  font-family: 'Almarai', sans-serif;
-  background-color: #fff;
-  color: #000;
-  text-align: center;
-  margin: 0;
-  padding: 20px;
-  transition: background-color 0.3s, color 0.3s;
-}
+  header {
+    background:#111;
+    padding:22px;
+    text-align:center;
+    border-bottom:4px solid #1e90ff;
+    box-shadow:0 4px 20px rgba(0,0,0,0.5);
+  }
 
-/* شعار السيرفر */
-#logo {
-  margin-top: 20px;
-}
-#logo img {
-  width: 140px;
-  height: auto;
-}
+  header h1 {
+    margin:0;
+    font-size:28px;
+    color:#fff;
+    letter-spacing:1px;
+  }
 
-/* عنوان السيرفر */
-h1 { margin: 10px 0; font-size: 28px; }
-h3 { margin: 5px 0 20px 0; font-size: 16px; color: #333; }
+  .container {
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+  }
 
-/* القائمة الرئيسية */
-nav {
-  background: #111;
-  padding: 10px 0;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-nav a, nav span {
-  color: #fff;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: 0.3s;
-  cursor: pointer;
-}
-nav a:hover, nav span:hover { background-color: #007bff; }
+  .topBar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+  }
 
-/* أزرار رئيسية */
-.main-buttons {
-  margin-top: 25px;
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-.main-buttons button, .main-buttons a.button-chop {
-  padding: 12px 20px;
-  font-size: 16px;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: 0.3s;
-  text-decoration: none;
-  color: #fff;
-}
-.main-buttons button:hover, .main-buttons a.button-chop:hover { transform: scale(1.05); }
+  .topBar h2 {
+    margin:0;
+    font-size:24px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#1e90ff;
+  }
 
-/* ألوان الأزرار */
-#btnRules { background: #007bff; }
-#btnTerms { background: #ff9900; }
-.button-chop { background: #ce0000; }
+  .topBar .buttons {
+    display:flex;
+    gap:10px;
+  }
 
-/* الأقسام المخفية */
-.hidden-section { display: none; margin-top: 15px; text-align: right; display: inline-block; }
+  .topBar button {
+    background:#ff7a00;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.2s;
+  }
 
-/* لوحة الإعدادات */
-#settingsPanel {
-  display: none;
-  margin-top: 25px;
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  background-color: #f9f9f9;
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
-}
-#settingsPanel label { margin-right: 10px; font-weight: bold; }
-#settingsPanel select { padding: 5px; font-size: 16px; border-radius: 5px; }
+  .topBar button:hover {
+    background:#ff8f22;
+    transform:scale(1.05);
+  }
 
+  .productCard {
+    background:#161616;
+    border-radius:12px;
+    padding:15px;
+    margin-top:20px;
+    box-shadow:0 0 12px rgba(0,0,0,0.4);
+  }
+
+  .productCard span {
+    display:block;
+    margin-bottom:8px;
+    font-size:18px;
+  }
+
+  .productCard button {
+    background:#1e90ff;
+    border:none;
+    padding:10px 0;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    width:100%;
+    font-size:17px;
+    transition:0.2s;
+  }
+
+  .productCard button:hover {
+    background:#3aa0ff;
+  }
+
+  .cartTitle {
+    margin-top:30px;
+    font-size:22px;
+    color:#1e90ff;
+  }
+
+  .cart {
+    background:#161616;
+    padding:20px;
+    border-radius:12px;
+    margin-top:10px;
+    box-shadow:0 0 12px rgba(0,0,0,0.5);
+  }
+
+  .cart ul {
+    list-style:none;
+    padding:0;
+    margin:10px 0;
+  }
+
+  .cart ul li {
+    padding:10px 0;
+    border-bottom:1px solid #333;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .cart ul li button {
+    background:#ff4c4c;
+    border:none;
+    padding:4px 10px;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+  }
+
+  .cart ul li button:hover {
+    background:#ff1a1a;
+  }
+
+  .cart button {
+    background:#ff7a00;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    color:white;
+    font-size:16px;
+    margin-top:10px;
+    cursor:pointer;
+    transition:0.2s;
+  }
+
+  .cart button:hover {
+    background:#ff8f22;
+  }
 </style>
+
 </head>
 <body>
 
-<!-- الشعار -->
-<div id="logo">
-  <img src="Capture d’écran (599).png" alt="شعار EMDEN CASA STREET_RP">
-</div>
+<header>
+  <h1>Mochtari - متجر الألعاب</h1>
+</header>
 
-<h1>EMDEN CASA STREET_RP</h1>
-<h3>المطور mohammed_amine95</h3>
+<div class="container">
 
-<!-- القائمة الرئيسية -->
-<nav>
-  <span onclick="toggleSettings()">⚙️ الإعدادات</span>
-  <span onclick="enterEmergency()">🚨 الطوارئ</span>
-  <a href="index.html">الطلبات📃</a>
-</nav>
+  <div class="topBar">
+    <h2>📦 المنتجات (<span id="productCount">1</span>)</h2>
+    <div class="buttons">
+      <button onclick="goCharge()">⚡ شحن</button>
+      <button onclick="addYourProduct()">➕ أضف منتجك</button>
+    </div>
+  </div>
 
-<!-- أزرار رئيسية -->
-<div class="main-buttons">
-  <button id="btnRules" onclick="toggleSection('rules')">📜 قوانين السيرفر</button>
-  <button id="btnTerms" onclick="toggleSection('terms')">📑 شروط الاستخدام</button>
-  <a href="chop.html" class="button-chop">الذهاب إلى CHOP</a>
-   <a href="musique.html" class="button-chop">الدهاب لي الموسيقى</a>
-</div>
+  <!-- منتج جاهز -->
+  <div class="productCard">
+    <span>حساب روبلوكس: <strong>mohammed_amine95</strong></span>
+    <span>السعر: <strong>100 MAD</strong></span>
+    <button onclick="addToCart('mohammed_amine95',100)">أضف للسلة</button>
+  </div>
 
-<!-- أقسام مخفية -->
-<div id="rules" class="hidden-section">
-  <ul>
-    <li>🧍‍♂️ الالتزام بالأدب والاحترام بين الأعضاء.</li>
-    <li>❌ ممنوع السب أو الإهانة أو السلوك العدائي.</li>
-    <li>📢 يمنع نشر روابط خارجية بدون إذن الإدارة.</li>
-    <li>🎮 الالتزام بقوانين لعب RP وعدم استغلال الأخطاء.</li>
-    <li>⚖️ أي مخالفة قد تؤدي إلى حظر أو عقوبة مناسبة.</li>
-    <li>💬 التفاعل مع القنوات المخصصة لكل قسم وعدم الخروج عنها.</li>
-  </ul>
-</div>
+  <h3 class="cartTitle">🛒 السلة</h3>
+  <div class="cart">
+    <ul id="cartItems"></ul>
+    <p>المجموع: <span id="total">0</span> MAD</p>
+    <button onclick="sendOrder()">📩 إرسال الطلب</button>
+  </div>
 
-<div id="terms" class="hidden-section">
-  <ul>
-    <li>🔹 استخدام السيرفر يكون وفق القوانين الموضحة أعلاه.</li>
-    <li>🔹 عدم محاولة اختراق أو استغلال الأخطاء التقنية.</li>
-    <li>🔹 أي مخالفة قد تؤدي لإيقاف الحساب أو الحظر المؤقت/الدائم.</li>
-    <li>🔹 الالتزام بالتواصل بشكل محترم مع الإدارة والأعضاء.</li>
-  </ul>
-</div>
-
-<div id="emergencyPanel" class="hidden-section">
-  <h2>بيانات الطوارئ</h2>
-  <ul id="emergencyInfo"></ul>
-</div>
-
-<!-- لوحة الإعدادات -->
-<div id="settingsPanel">
-  <h2>إعدادات الموقع</h2>
-  <label for="bgColor">لون الخلفية:</label>
-  <select id="bgColor" onchange="changeBgColor(this.value)">
-    <option value="#fff">أبيض</option>
-    <option value="#000">أسود</option>
-    <option value="#f6c833">أصفر</option>
-    <option value="#ff4d4d">أحمر</option>
-  </select>
-  <br><br>
-  <label for="textColor">لون النص:</label>
-  <select id="textColor" onchange="changeTextColor(this.value)">
-    <option value="#000">أسود</option>
-    <option value="#fff">أبيض</option>
-    <option value="#111">رمادي داكن</option>
-    <option value="#007bff">أزرق</option>
-  </select>
-  <br><br>
-  <button onclick="toggleDarkMode()" style="padding:8px 15px; border:none; border-radius:6px; cursor:pointer; background:#444; color:#fff;">تبديل الوضع الليلي</button>
 </div>
 
 <script>
-let darkMode = false;
+  let cart = [];
+  let total = 0;
 
-function toggleSection(id) {
-  const section = document.getElementById(id);
-  section.style.display = (section.style.display === "none" || section.style.display === "") ? "block" : "none";
-}
-
-function toggleSettings() {
-  const panel = document.getElementById('settingsPanel');
-  panel.style.display = (panel.style.display === "none" || panel.style.display === "") ? "block" : "none";
-}
-
-function enterEmergency() {
-  const name = prompt("ادخل اسمك:");
-  const id = prompt("ادخل ID الخاص بك:");
-  if(name && id) {
-    document.getElementById("emergencyInfo").innerHTML = `<li>الاسم: ${name}</li><li>ID: ${id}</li>`;
-    document.getElementById("emergencyPanel").style.display = "block";
-    sendToDiscord(name, id);
+  function goCharge() {
+    window.open("https://wa.me/212704973576?text=أريد شحن حسابي", "_blank");
   }
-}
 
-function sendToDiscord(name, id) {
-  const webhookURL = "https://discord.com/api/webhooks/1430303192939499551/uvbDcb5hPhjeo3H21mvt1kyy8DBakU0tXzE-KiAZ8p_NxdIm6f861ECnUvROVZ2pG285";
-  fetch(webhookURL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ content: `🚨 طوارئ!\nالاسم: ${name}\nID: ${id}` })
-  });
-}
-
-function changeBgColor(color) { document.body.style.backgroundColor = color; }
-function changeTextColor(color) { document.body.style.color = color; }
-
-function toggleDarkMode() {
-  darkMode = !darkMode;
-  if(darkMode) {
-    document.body.style.backgroundColor = "#111";
-    document.body.style.color = "#fff";
-  } else {
-    document.body.style.backgroundColor = document.getElementById('bgColor').value;
-    document.body.style.color = document.getElementById('textColor').value;
+  function addYourProduct() {
+    const msg = "مرحباً، أريد إضافة منتجي الخاص إلى المتجر";
+    window.open(`https://wa.me/212704973576?text=${encodeURIComponent(msg)}`, '_blank');
   }
-}
+
+  function addToCart(name, price) {
+    // تحقق إذا المنتج موجود بالفعل
+    if(cart.find(item => item.name === name)){
+      alert("المنتج موجود بالفعل في السلة!");
+      return;
+    }
+    cart.push({name, price});
+    updateCart();
+  }
+
+  function updateCart() {
+    const list = document.getElementById('cartItems');
+    list.innerHTML = '';
+    total = 0;
+    cart.forEach((item, index)=>{
+      const li = document.createElement('li');
+      li.textContent = `${item.name} - ${item.price} MAD`;
+
+      // زر الحذف
+      const delBtn = document.createElement('button');
+      delBtn.textContent = "حذف";
+      delBtn.onclick = ()=> removeFromCart(index);
+
+      li.appendChild(delBtn);
+      list.appendChild(li);
+      total += item.price;
+    });
+    document.getElementById('total').textContent = total;
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index,1);
+    updateCart();
+  }
+
+  function sendOrder() {
+    if(cart.length===0){
+      alert("السلة فارغة!");
+      return;
+    }
+    let msg = "مرحباً، أريد شراء:\n";
+    cart.forEach(i=> msg+= `- ${i.name} (${i.price} MAD)\n`);
+    msg += `\nالمجموع: ${total} MAD`;
+    window.open(`https://wa.me/212704973576?text=${encodeURIComponent(msg)}`, '_blank');
+  }
 </script>
 
 </body>
